@@ -12,6 +12,7 @@ import com.liskovsoft.youtubeapi.service.internal.MediaServiceData;
 
 public class PlayerTweaksData implements ProfileChangeListener {
     private static final String VIDEO_PLAYER_TWEAKS_DATA = "video_player_tweaks_data";
+    private static final String AUDIO_DEFAULTS_FIX = "audio_defaults_fix_2485";
     public static final int PLAYER_DATA_SOURCE_DEFAULT = 0;
     public static final int PLAYER_DATA_SOURCE_OKHTTP = 1;
     public static final int PLAYER_DATA_SOURCE_CRONET = 2;
@@ -118,6 +119,27 @@ public class PlayerTweaksData implements ProfileChangeListener {
         mPrefs = AppPrefs.instance(context);
         mPrefs.addListener(this);
         restoreData();
+        applyAudioDefaultsFix();
+    }
+
+    /**
+     * MOD: one time migration. Earlier versions shipped with the volume auto-adjust and the unlocked
+     * high bitrate audio formats on, which made playback quiet and thin on TV speakers. Installs that
+     * already saved their tweaks keep those saved values on restore, so both are switched off once
+     * here. The user can turn them back on whenever they want.
+     */
+    private void applyAudioDefaultsFix() {
+        if (mPrefs.getBoolean(AUDIO_DEFAULTS_FIX, false)) {
+            return;
+        }
+
+        if (mIsPlayerAutoVolumeEnabled || mIsUnsafeAudioFormatsEnabled) {
+            mIsPlayerAutoVolumeEnabled = false;
+            mIsUnsafeAudioFormatsEnabled = false;
+            persistDataInt(); // apply now, don't wait for the delayed persist
+        }
+
+        mPrefs.putBoolean(AUDIO_DEFAULTS_FIX, true);
     }
 
     public static PlayerTweaksData instance(Context context) {
@@ -764,9 +786,15 @@ public class PlayerTweaksData implements ProfileChangeListener {
         mScreenOffDimmingPercents = Helpers.parseInt(split, 37, 100);
         mIsBootScreenOffEnabled = Helpers.parseBoolean(split, 38, false);
         mIsPlayerUiOnNextEnabled = Helpers.parseBoolean(split, 39, false);
-        mIsPlayerAutoVolumeEnabled = Helpers.parseBoolean(split, 40, true);
+        // MOD: off by default. When on, the player volume is replaced by YouTube's per-video loudness
+        // value (about half of normal on most videos) and a LoudnessEnhancer (dynamic range compressor,
+        // +15.6 dB) is attached to the audio session. Result: much quieter playback and a squashed,
+        // thin sound on TV speakers.
+        mIsPlayerAutoVolumeEnabled = Helpers.parseBoolean(split, 40, false);
         mIsSyncRowButtonIndexEnabled = Helpers.parseBoolean(split, 41, true);
-        mIsUnsafeAudioFormatsEnabled = Helpers.parseBoolean(split, 42, true);
+        // MOD: off by default. When on, the track selector may pick high bitrate mp4a tracks, which are
+        // the multichannel (5.1) ones. Downmixed badly on TV speakers they sound bass-less and quiet.
+        mIsUnsafeAudioFormatsEnabled = Helpers.parseBoolean(split, 42, false);
         //mIsHighBitrateFormatsEnabled = Helpers.parseBoolean(split, 43, false);
         mIsLoopShortsEnabled = Helpers.parseBoolean(split, 44, true);
         mIsQuickSkipShortsEnabled = Helpers.parseBoolean(split, 45, true);
