@@ -281,4 +281,32 @@ public class ViewUtil {
         int paddingExtra = (int) (4 * textView.getResources().getDisplayMetrics().density);
         textView.setPadding(textView.getPaddingLeft(), paddingExtra, textView.getPaddingRight(), paddingExtra);
     }
+
+    /**
+     * Labels a leanback orb (SearchOrbView / SpeechOrbView) for screen readers.<br/>
+     * The orb layouts (lb_search_orb, lb_speech_orb) put a generic "Search action" description on their
+     * icon, so without this the reader announces that instead of what the button really does. The orb
+     * itself carries the real label, hence the decorative icon is kept out of the accessibility tree.
+     */
+    public static void setOrbDescription(View orb, CharSequence description) {
+        if (orb == null) {
+            return;
+        }
+
+        orb.setContentDescription(description);
+
+        if (!(orb instanceof ViewGroup)) {
+            return;
+        }
+
+        ViewGroup group = (ViewGroup) orb;
+
+        for (int i = 0; i < group.getChildCount(); i++) {
+            View child = group.getChildAt(i);
+
+            if (child instanceof ImageView) {
+                child.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            }
+        }
+    }
 }

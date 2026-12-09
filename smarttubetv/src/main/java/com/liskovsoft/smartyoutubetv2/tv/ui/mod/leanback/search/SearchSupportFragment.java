@@ -43,6 +43,7 @@ import com.liskovsoft.sharedutils.helpers.MessageHelpers;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.SearchPresenter;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.smartyoutubetv2.tv.BuildConfig;
+import com.liskovsoft.smartyoutubetv2.tv.util.ViewUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -392,7 +393,7 @@ public class SearchSupportFragment extends Fragment {
             }
         });
         mSearchOrbView.setOnOrbClickedListener(v -> submitQuery(getSearchBarText()));
-        mSearchOrbView.setContentDescription(getString(com.liskovsoft.smartyoutubetv2.tv.R.string.action_start_search));
+        ViewUtil.setOrbDescription(mSearchOrbView, getString(com.liskovsoft.smartyoutubetv2.tv.R.string.action_start_search));
 
         // MOD: search settings button
         mSearchSettingsOrbView = mSearchBar.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.search_settings_orb);
@@ -402,10 +403,10 @@ public class SearchSupportFragment extends Fragment {
             }
         });
         mSearchSettingsOrbView.setOnOrbClickedListener(v -> onSearchSettingsClicked());
-        mSearchSettingsOrbView.setContentDescription(getString(com.liskovsoft.smartyoutubetv2.tv.R.string.action_search_settings));
+        ViewUtil.setOrbDescription(mSearchSettingsOrbView, getString(com.liskovsoft.smartyoutubetv2.tv.R.string.action_search_settings));
 
         mSpeechOrbView = mSearchBar.findViewById(R.id.lb_search_bar_speech_orb);
-        mSpeechOrbView.setContentDescription(getString(com.liskovsoft.smartyoutubetv2.tv.R.string.action_voice_search));
+        ViewUtil.setOrbDescription(mSpeechOrbView, getString(com.liskovsoft.smartyoutubetv2.tv.R.string.action_voice_search));
         OnFocusChangeListener previousListener = mSpeechOrbView.getOnFocusChangeListener();
         mSpeechOrbView.setOnFocusChangeListener((v, focused) -> {
             if (!focused) {

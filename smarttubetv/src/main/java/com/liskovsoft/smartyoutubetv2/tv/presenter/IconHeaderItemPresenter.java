@@ -61,7 +61,14 @@ public class IconHeaderItemPresenter extends RowHeaderPresenter {
         }
 
         View rootView = viewHolder.view;
-        rootView.setFocusable(true);
+        String headerName = headerItem.getName();
+
+        // Rows may come without a title (Home and search results do it all the time). A focusable
+        // header with an empty description makes screen readers announce a nameless item, so those
+        // headers stay out of the focus order and out of the accessibility tree.
+        boolean hasName = headerName != null && headerName.length() > 0;
+        rootView.setFocusable(hasName);
+        rootView.setImportantForAccessibility(hasName ? View.IMPORTANT_FOR_ACCESSIBILITY_AUTO : View.IMPORTANT_FOR_ACCESSIBILITY_NO);
 
         ImageView iconView = rootView.findViewById(R.id.header_icon);
         if (iconView != null) {
@@ -83,10 +90,10 @@ public class IconHeaderItemPresenter extends RowHeaderPresenter {
 
         TextView label = rootView.findViewById(R.id.header_label);
         if (label != null) {
-            label.setText(headerItem.getName());
+            label.setText(headerName);
         }
 
-        rootView.setContentDescription(headerItem.getName());
+        rootView.setContentDescription(hasName ? headerName : null);
     }
 
     @Override

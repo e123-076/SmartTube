@@ -193,7 +193,7 @@ public class NavigateTitleView extends TitleView implements OnDataChange, Accoun
         MainUIData mainUIData = MainUIData.instance(getContext());
 
         mSearchOrbView = findViewById(R.id.title_orb);
-        mSearchOrbView.setContentDescription(getContext().getString(R.string.action_start_search));
+        ViewUtil.setOrbDescription(mSearchOrbView, getContext().getString(R.string.action_start_search));
 
         mAccountView = findViewById(R.id.account_orb);
         mAccountView.setOnOrbClickedListener(v -> AccountSelectionPresenter.instance(getContext()).nextAccountOrDialog());
@@ -202,12 +202,12 @@ public class NavigateTitleView extends TitleView implements OnDataChange, Accoun
             return true;
         });
         TooltipCompatHandler.setTooltipText(mAccountView, getContext().getString(R.string.settings_accounts));
-        mAccountView.setContentDescription(getContext().getString(R.string.settings_accounts));
+        ViewUtil.setOrbDescription(mAccountView, getContext().getString(R.string.settings_accounts));
 
         mLanguageView = findViewById(R.id.language_orb);
         mLanguageView.setOnOrbClickedListener(v -> LanguageSettingsPresenter.instance(getContext()).show());
         TooltipCompatHandler.setTooltipText(mLanguageView, getContext().getString(R.string.settings_language_country));
-        mLanguageView.setContentDescription(getContext().getString(R.string.settings_language_country));
+        ViewUtil.setOrbDescription(mLanguageView, getContext().getString(R.string.settings_language_country));
 
         mExitPip = findViewById(R.id.exit_pip);
         mPipTitle = findViewById(R.id.pip_title);
@@ -215,7 +215,7 @@ public class NavigateTitleView extends TitleView implements OnDataChange, Accoun
         ViewUtil.enableMarquee(mPipTitle);
         ViewUtil.setTextScrollSpeed(mPipTitle, mainUIData.getCardTextScrollSpeed());
         TooltipCompatHandler.setTooltipText(mExitPip, getContext().getString(R.string.return_to_background_video));
-        mExitPip.setContentDescription(getContext().getString(R.string.return_to_background_video));
+        ViewUtil.setOrbDescription(mExitPip, getContext().getString(R.string.return_to_background_video));
 
         mGlobalClock = findViewById(R.id.global_time);
         mGlobalClock.showDate(false);
