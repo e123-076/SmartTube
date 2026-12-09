@@ -104,9 +104,9 @@ public class ChannelHeaderPresenter extends RowPresenter {
         SpeechOrbView speechOrbView = searchBar.findViewById(R.id.lb_search_bar_speech_orb);
         SearchEditText searchTextEditor = searchBar.findViewById(R.id.lb_search_text_editor);
         SearchOrbView searchSettingsOrbView = searchBar.findViewById(R.id.search_settings_orb);
-        searchOrbView.setContentDescription(context.getString(R.string.action_start_search));
-        speechOrbView.setContentDescription(context.getString(R.string.action_voice_search));
-        searchSettingsOrbView.setContentDescription(context.getString(R.string.action_search_settings));
+        ViewUtil.setOrbDescription(searchOrbView, context.getString(R.string.action_start_search));
+        ViewUtil.setOrbDescription(speechOrbView, context.getString(R.string.action_voice_search));
+        ViewUtil.setOrbDescription(searchSettingsOrbView, context.getString(R.string.action_search_settings));
         // Default recognizer. Used when there's no speech callbacks specified.
         searchBar.setSpeechRecognizer(SpeechRecognizer.createSpeechRecognizer(context));
         searchBar.setOnFocusChangeListener((v, focused) -> {
