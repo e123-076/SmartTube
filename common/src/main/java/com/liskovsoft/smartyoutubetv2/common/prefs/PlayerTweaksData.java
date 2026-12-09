@@ -764,9 +764,15 @@ public class PlayerTweaksData implements ProfileChangeListener {
         mScreenOffDimmingPercents = Helpers.parseInt(split, 37, 100);
         mIsBootScreenOffEnabled = Helpers.parseBoolean(split, 38, false);
         mIsPlayerUiOnNextEnabled = Helpers.parseBoolean(split, 39, false);
-        mIsPlayerAutoVolumeEnabled = Helpers.parseBoolean(split, 40, true);
+        // MOD: off by default. When on, the player volume is replaced by YouTube's per-video loudness
+        // value (about half of normal on most videos) and a LoudnessEnhancer (dynamic range compressor,
+        // +15.6 dB) is attached to the audio session. Result: much quieter playback and a squashed,
+        // thin sound on TV speakers.
+        mIsPlayerAutoVolumeEnabled = Helpers.parseBoolean(split, 40, false);
         mIsSyncRowButtonIndexEnabled = Helpers.parseBoolean(split, 41, true);
-        mIsUnsafeAudioFormatsEnabled = Helpers.parseBoolean(split, 42, true);
+        // MOD: off by default. When on, the track selector may pick high bitrate mp4a tracks, which are
+        // the multichannel (5.1) ones. Downmixed badly on TV speakers they sound bass-less and quiet.
+        mIsUnsafeAudioFormatsEnabled = Helpers.parseBoolean(split, 42, false);
         //mIsHighBitrateFormatsEnabled = Helpers.parseBoolean(split, 43, false);
         mIsLoopShortsEnabled = Helpers.parseBoolean(split, 44, true);
         mIsQuickSkipShortsEnabled = Helpers.parseBoolean(split, 45, true);
