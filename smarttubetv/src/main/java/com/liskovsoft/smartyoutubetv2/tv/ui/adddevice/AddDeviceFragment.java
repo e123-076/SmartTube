@@ -55,10 +55,27 @@ public class AddDeviceFragment extends GuidedStepSupportFragment implements AddD
         // Accessibility: the guidance title is a plain non-focusable TextView that screen readers
         // don't reach, and the code arrives after the screen is shown. Make it reachable and
         // announce the code when it arrives.
-        String announcement = getString(R.string.a11y_pairing_code, userCode);
+        // Spell the code out loud, character by character with pauses, so the TTS reads it slowly.
+        // Dashes are lounge formatting: keep them on screen, drop them from the spoken code.
+        String announcement = getString(R.string.a11y_pairing_code, spellOut(userCode));
         titleView.setContentDescription(announcement);
         titleView.setFocusable(true);
         titleView.announceForAccessibility(announcement);
+    }
+
+    private static String spellOut(String code) {
+        String lettersAndDigits = code.replace("-", "");
+        StringBuilder sb = new StringBuilder();
+
+        for (int i = 0; i < lettersAndDigits.length(); i++) {
+            if (i > 0) {
+                sb.append(", ");
+            }
+
+            sb.append(lettersAndDigits.charAt(i));
+        }
+
+        return sb.toString();
     }
 
     @Override
