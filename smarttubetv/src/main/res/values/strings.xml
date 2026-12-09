@@ -128,4 +128,5 @@
     <string name="a11y_new">New</string>
     <string name="a11y_upcoming">Upcoming</string>
     <string name="a11y_state_on">%1$s, on</string>
+    <string name="a11y_pairing_code">Your linking code is: %1$s</string>
 </resources>

@@ -10,4 +10,5 @@
     <string name="a11y_new">Nuevo</string>
     <string name="a11y_upcoming">Próximamente</string>
     <string name="a11y_state_on">%1$s, activado</string>
+    <string name="a11y_pairing_code">Tu código de vinculación es: %1$s</string>
 </resources>

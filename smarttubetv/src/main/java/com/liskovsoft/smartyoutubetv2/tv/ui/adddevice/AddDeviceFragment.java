@@ -44,7 +44,21 @@ public class AddDeviceFragment extends GuidedStepSupportFragment implements AddD
     }
 
     private void setTitle(String userCode) {
-        getGuidanceStylist().getTitleView().setText(userCode);
+        TextView titleView = getGuidanceStylist().getTitleView();
+
+        if (titleView == null) {
+            return;
+        }
+
+        titleView.setText(userCode);
+
+        // Accessibility: the guidance title is a plain non-focusable TextView that screen readers
+        // don't reach, and the code arrives after the screen is shown. Make it reachable and
+        // announce the code when it arrives.
+        String announcement = getString(R.string.a11y_pairing_code, userCode);
+        titleView.setContentDescription(announcement);
+        titleView.setFocusable(true);
+        titleView.announceForAccessibility(announcement);
     }
 
     @Override
