@@ -763,16 +763,4 @@
         <item quantity="one">%s segundo</item>
         <item quantity="other">%s segundos</item>
     </plurals>
-    <!-- Accessibility (a11y strings defined in the app module; translations live here per repo convention) -->
-    <string name="action_more_options">Más opciones</string>
-    <string name="action_voice_search">Búsqueda por voz</string>
-    <string name="action_search_settings">Ajustes de búsqueda</string>
-    <string name="action_start_search">Buscar</string>
-    <string name="playback_seek_bar">Barra de posición</string>
-    <string name="status_loading">Cargando</string>
-    <string name="a11y_live">En vivo</string>
-    <string name="a11y_new">Nuevo</string>
-    <string name="a11y_upcoming">Próximamente</string>
-    <string name="a11y_state_on">%1$s, activado</string>
-    <string name="a11y_pairing_code">Tu código de vinculación es: %1$s</string>
 </resources>
