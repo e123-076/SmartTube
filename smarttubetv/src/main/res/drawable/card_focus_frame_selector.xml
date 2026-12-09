@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MOD (G7): the frame follows the card focus, so it doesn't depend on the zoom animation -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true" android:drawable="@drawable/card_focus_frame"/>
+    <item android:state_selected="true" android:drawable="@drawable/card_focus_frame"/>
+    <item android:drawable="@android:color/transparent"/>
+</selector>
