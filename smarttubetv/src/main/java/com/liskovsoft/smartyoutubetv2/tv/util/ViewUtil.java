@@ -49,6 +49,19 @@ public class ViewUtil {
     public static final int ROW_SCROLL_CONTINUE_NUM = 4;
 
     /**
+     * MOD (G7): keep a high contrast frame around the focused card.
+     * Leanback only zooms the card, so once the zoom animation ends nothing marks the focused item.
+     * The frame comes from the view state, so it stays as long as the card has focus or is selected.
+     */
+    public static void setFocusFrame(View view) {
+        if (view == null || VERSION.SDK_INT < 23) {
+            return;
+        }
+
+        view.setForeground(ContextCompat.getDrawable(view.getContext(), R.drawable.card_focus_frame_selector));
+    }
+
+    /**
      * Checks whether text is truncated (e.g. has ... at the end)
      */
     public static boolean isTruncated(TextView textView) {
