@@ -128,7 +128,7 @@ public class VideoCardPresenter extends LongClickPresenter {
 
         cardView.setTitleText(video.getTitle());
         cardView.setContentText(video.getSecondTitle());
-        cardView.setContentDescription(buildAccessibilityDescription(video));
+        cardView.setContentDescription(buildAccessibilityDescription(cardView.getContext(), video));
         // Count progress that very close to zero. E.g. when user closed video immediately.
         cardView.setProgress(video.percentWatched > 0 && video.percentWatched < 1 ? 1 : Math.round(video.percentWatched));
         cardView.setBadgeText(
@@ -175,7 +175,7 @@ public class VideoCardPresenter extends LongClickPresenter {
                 .into(cardView.getMainImageView());
     }
 
-    private static CharSequence buildAccessibilityDescription(Video video) {
+    private static CharSequence buildAccessibilityDescription(Context context, Video video) {
         StringBuilder description = new StringBuilder(video.getTitle() != null ? video.getTitle() : "");
 
         if (!TextUtils.isEmpty(video.getSecondTitle())) {
@@ -183,11 +183,11 @@ public class VideoCardPresenter extends LongClickPresenter {
         }
 
         if (video.isLive) {
-            description.append(", Live");
+            description.append(", ").append(context.getString(R.string.a11y_live));
         } else if (video.hasNewContent) {
-            description.append(", New");
+            description.append(", ").append(context.getString(R.string.a11y_new));
         } else if (video.isUpcoming) {
-            description.append(", Upcoming");
+            description.append(", ").append(context.getString(R.string.a11y_upcoming));
         }
 
         return description;
