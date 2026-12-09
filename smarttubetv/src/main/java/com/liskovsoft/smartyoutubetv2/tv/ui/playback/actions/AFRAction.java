@@ -12,7 +12,7 @@ public class AFRAction extends TwoStateAction {
         String[] labels = new String[2];
         // Note, labels denote the action taken when clicked
         labels[INDEX_OFF] = label;
-        labels[INDEX_ON] = label;
+        labels[INDEX_ON] = context.getString(R.string.a11y_state_on, label);
         setLabels(labels);
     }
 }

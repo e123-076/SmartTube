@@ -124,4 +124,8 @@
     <string name="action_start_search">Search</string>
     <string name="playback_seek_bar">Seek bar</string>
     <string name="status_loading">Loading</string>
+    <string name="a11y_live">Live</string>
+    <string name="a11y_new">New</string>
+    <string name="a11y_upcoming">Upcoming</string>
+    <string name="a11y_state_on">%1$s, on</string>
 </resources>
